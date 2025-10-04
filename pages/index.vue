@@ -1,53 +1,49 @@
 <script setup lang="ts">
-import type { LandingPage } from "~/types";
-import landingPagesData from "~/data/landing-pages.json";
-import { Icon } from "#components";
+import NavBar from "./nav-bar.vue";
 
-const landingPages = landingPagesData as LandingPage[];
+const navbarVariant = ref<"transparent" | "light">("transparent");
 
-const onDescriptionCopy = (e: Event, description: string) => {
-  e.preventDefault();
-  navigator.clipboard
-    .writeText(description)
-    .then(() => {
-      alert("Description copied to clipboard!");
-    })
-    .catch((error) => {
-      console.error("Failed to copy text: ", error);
-    });
-};
+onMounted(() => {
+  document.addEventListener("scroll", () => {
+    if (window.scrollY > 5) {
+      navbarVariant.value = "light";
+    } else {
+      navbarVariant.value = "transparent";
+    }
+  });
+});
 </script>
 
 <template>
-  <div class="bg-white dark">
-    <div class="max-w-6xl flex flex-col mx-auto p-7">
-      <h1
-        class="text-balance text-5xl font-semibold tracking-tight text-gray-900 sm:text-7xl"
-      >
-        Landing pages
-      </h1>
-      <div class="mt-8 w-full gap-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-        <div v-for="(landingPage, index) in landingPages" :key="index">
-          <NuxtLink :href="landingPage.url">
-            <NuxtImg
-              :src="landingPage.image"
-              class="bg-gray-200 aspect-video w-80 rounded-md"
-            />
-            <div class="font-bold mt-4">
-              {{ landingPage.title }}
-            </div>
-            <div
-              v-if="landingPage.description"
-              class="text-slate-400 text-sm flex items-center gap-2"
-            >
-              <p>{{ landingPage.description }}</p>
-              <Icon
-                name="lucide:copy"
-                class="hover:text-slate-700"
-                @click="(e) => onDescriptionCopy(e, landingPage.description)"
-              />
-            </div>
-          </NuxtLink>
+  <div class="relative">
+    <div id="navbar" class="fixed t-0 l-0 w-full z-10">
+      <NavBar :variant="navbarVariant" />
+      <!-- <NavBar variant="transparent" /> -->
+    </div>
+    <div class="h-screen relative flex">
+      <NuxtImg src="/assets/bg.webp" alt="Example Image" class="h-full object-cover w-full brightness-75 " />
+      <div class="absolute bottom-0 mx-auto w-full animate-bounce text-white text-xl flex flex-col items-center">
+        Scroll down
+        <Icon name="material-symbols:keyboard-double-arrow-down size-12" />
+      </div>
+    </div>
+    <div class="w-full min-h-screen flex justify-center items-center antialiased">
+      <div class="max-w-5xl w-full h-ful mx-auto flex">
+        <div class="w-1/2 flex flex-col justify-center gap-7">
+          <div class="text-7xl text-pretty font-serif">
+            Joyful parenting made simple
+          </div>
+          <div class="w-3/5">
+            Shop trusted baby essentials and discover smart parenting tips — all in one cozy place with BabyBoom.
+          </div>
+          <div>
+            <button class="bg-black hover:bg-black/80 text-white px-8 py-2 rounded-lg">
+              Learn More
+            </button>
+          </div>
+        </div>
+        <div class="w-1/2 flex justify-end items-center">
+          <img src="/assets/hero-image.webp" alt="hero" class="w-3/4 rounded-lg" />
         </div>
       </div>
     </div>
