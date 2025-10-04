@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { defineProps } from "vue";
-
 const navbarStyle = {
   transparent: "bg-transparent text-white",
   light: "bg-white text-black",
