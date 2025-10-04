@@ -12,6 +12,12 @@ onMounted(() => {
     }
   });
 });
+
+useSeoMeta({
+  title: "BabyBoom | Lovanirina R. — React, Vue & Python Developer in Antananarivo",
+  description: "Experienced developer Lovanirina R. from Antananarivo, Madagascar, specializing in Python, React, and Vue. Creating modern, scalable web solutions for the BabyBoom project."
+});
+
 </script>
 
 <template>
